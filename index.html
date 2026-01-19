@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Tổng Kết 2025 - Ban Đào tạo & Phát triển</title>
+    <style>
+        :root {
+            --primary-color: #0056b3; /* Blue corporate */
+            --secondary-color: #00a8cc; /* Teal accent */
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+            --sidebar-width: 280px;
+            --white: #ffffff;
+            --gray-light: #e9ecef;
+            --success: #28a745;
+            --warning: #ffc107;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: var(--sidebar-width);
+            background-color: var(--white);
+            height: 100vh;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 2rem;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar h2 {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 2rem;
+            border-bottom: 2px solid var(--gray-light);
+            padding-bottom: 1rem;
+        }
+
+        .nav-links {
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-bottom: 1rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2rem 4rem;
+        }
+
+        /* Header Section */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 3rem;
+            border-radius: 12px;
+            margin-bottom: 3rem;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,86,179,0.2);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            background: var(--white);
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            scroll-margin-top: 2rem;
+        }
+
+        h2.section-title {
+            color: var(--primary-color);
+            border-left: 5px solid var(--secondary-color);
+            padding-left: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+        }
+
+        h3 {
+            color: #444;
+            margin-top: 1.5rem;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        h4 {
+            color: #555;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Personnel Card */
+        .personnel-card {
+            background: #f8f9fa;
+            border-left: 4px solid var(--primary-color);
+            padding: 1.5rem;
+            margin-top: 1rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .personnel-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        /* Project Cards */
+        .project-card {
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            background: #fff;
+            transition: transform 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .project-image {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 1rem 0;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* CSS cho lưới ảnh (2 ảnh) */
+        .image-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 600px) {
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .percentage-badge {
+            background: var(--secondary-color);
+            color: white;
+            padding: 0.25rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .result-block {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f0fdf4; /* Green tint */
+            border-radius: 6px;
+        }
+
+        .improve-block {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #fff7ed; /* Orange tint */
+            border-radius: 6px;
+        }
+
+        .label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .label.good { color: var(--success); }
+        .label.bad { color: #d97706; }
+
+        ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Score Bars */
+        .score-item {
+            margin-bottom: 1.5rem;
+        }
+
+        .score-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .progress-bg {
+            background-color: #e9ecef;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* Compliance Grid */
+        .compliance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .compliance-box {
+            padding: 1.5rem;
+            border-radius: 8px;
+        }
+
+        .compliance-box.yes {
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+        }
+
+        .compliance-box.no {
+            background-color: #fef2f2;
+            border: 1px solid #fecaca;
+        }
+
+        /* Proposals */
+        .proposal-item {
+            background: #fff;
+            border-left: 4px solid var(--warning);
+            padding: 1rem 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .proposal-title {
+            font-weight: bold;
+            color: #d97706;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        /* Footer / Print Button */
+        .print-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            transition: background 0.3s;
+            z-index: 999;
+        }
+
+        .print-btn:hover {
+            background-color: #004494;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .sidebar {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            .main-content {
+                margin-left: 0;
+                padding: 1rem;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .menu-toggle {
+                display: block;
+                position: fixed;
+                top: 1rem;
+                left: 1rem;
+                z-index: 101;
+                background: var(--primary-color);
+                color: white;
+                border: none;
+                padding: 0.5rem 1rem;
+                border-radius: 4px;
+            }
+        }
+
+        @media (min-width: 993px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+
+        @media print {
+            .sidebar, .print-btn, .menu-toggle {
+                display: none;
+            }
+            .main-content {
+                margin: 0;
+                padding: 0;
+            }
+            body {
+                background: white;
+            }
+            section {
+                box-shadow: none;
+                border: 1px solid #eee;
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Mobile Menu Toggle -->
+    <button class="menu-toggle" onclick="toggleSidebar()">☰ Menu</button>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <h2>MỤC LỤC</h2>
+        <ul class="nav-links">
+            <li><a href="#nhan-su" class="nav-link">1. Tình hình nhân sự</a></li>
+            <li><a href="#cong-viec" class="nav-link">2. Công việc thực hiện</a></li>
+            <li><a href="#he-thong-ai" class="nav-link">3. Hệ thống & Đào tạo & AI</a></li>
+            <li><a href="#tuan-thu" class="nav-link">4. Tuân thủ quy định</a></li>
+            <li><a href="#de-xuat" class="nav-link">5. Đề xuất, góp ý</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header>
+            <h1>BÁO CÁO TỔNG KẾT 2025</h1>
+            <p>Phòng/Ban: Ban Đào tạo & Phát triển</p>
+        </header>
+
+        <!-- 1. TÌNH HÌNH NHÂN SỰ -->
+        <section id="nhan-su">
+            <h2 class="section-title">1. TÌNH HÌNH NHÂN SỰ</h2>
+            <h3>1.1. TRÌNH ĐỘ NHÂN SỰ</h3>
+            <p>Thống kê số lượng nhân sự theo cấp bậc (Level):</p>
+            <div class="personnel-card">
+                <span class="personnel-name">Mai Thị Thảo</span> - Level 02
+            </div>
+        </section>
+
+        <!-- 2. CÔNG VIỆC THỰC HIỆN TRONG NĂM -->
+        <section id="cong-viec">
+            <h2 class="section-title">2. CÔNG VIỆC THỰC HIỆN TRONG NĂM</h2>
+            
+            <!-- Ảnh minh họa chung cho Mục 2 -->
+            <img src="https://i.ibb.co/cSMpfpCb/bc1.png" alt="Ảnh tổng quan mục 2" class="project-image">
+
+            <h3>2.1. CÁC CÔNG VIỆC ĐÃ THỰC HIỆN</h3>
+
+            <!-- Dự án 1 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">Dự án 1: Chuẩn hóa tài liệu Đào tạo hội nhập Văn hóa doanh nghiệp</div>
+                    <span class="percentage-badge">15%</span>
+                </div>
+                <p><strong>Mô tả:</strong> Chuẩn hóa các tài liệu đào tạo liên quan đến Tầm nhìn - Sứ mệnh - Giá trị cốt lõi, bài giảng offline và online dành cho nhân sự mới.</p>
+                
+                <!-- 2 Ảnh minh họa Dự án 1 -->
+                <div class="image-grid">
+                    <img src="https://i.ibb.co/Xf3hK5NK/IMG-0962.jpg" alt="Ảnh minh họa dự án 1" class="project-image" style="margin: 0;">
+                    <img src="https://i.ibb.co/d4QW837h/bc2.png" alt="Ảnh minh họa thêm" class="project-image" style="margin: 0;">
+                </div>
+
+                <div class="result-block">
+                    <span class="label good">Kết quả đạt được:</span>
+                    <ul>
+                        <li>Quy hoạch được danh sách các nhân sự có khả năng sử dụng tiếng Anh trong công việc tại miền Bắc.</li>
+                        <li>Tổ chức thành công khóa học tiếng Anh giao tiếp, với mức độ cam kết tham gia cao. Khóa học đã đi được 80% thời lượng và hầu như học viên vẫn tham gia, làm bài tập đầy đủ (ngoại trừ 1 bạn nghỉ do chấn thương chân).</li>
+                    </ul>
+                </div>
+
+                <div class="improve-block">
+                    <span class="label bad">Kết quả chưa đạt được/Cần cải thiện:</span>
+                    <p>Khóa học vẫn được theo dõi sát sao bởi trợ giảng và điều chỉnh ngay sau mỗi buổi nếu chưa ổn. Sau khi kết thúc khóa học, phòng L&D sẽ đo lường cuối khóa và rút kinh nghiệm nếu có.</p>
+                </div>
+            </div>
+
+            <!-- Dự án 3 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">Dự án 3: Chương trình fast-track cho chủ nhiệm dự án & quản lý thầu phụ</div>
+                    <span class="percentage-badge">35%</span>
+                </div>
+                <p><strong>Mô tả:</strong> Để đáp ứng khối lượng công việc/dự án ngày càng cao này, INNO cần một đội ngũ nhân sự lớn và chuyên nghiệp trong thời gian ngắn. Tuy nhiên, nguồn lực nội bộ hiện tại chưa đủ để đảm bảo tiến độ và chất lượng dự án. Vì vậy, công ty triển khai mô hình hợp tác với thầu phụ bên ngoài nhằm giúp nhân sự key trở thành leader trong 2 năm và leader 3 năm mua được nhà. Chương trình trao cơ hội tự chủ cho nhân sự nội bộ – đóng vai trò Chủ nhiệm dự án (Project Manager), dẫn dắt và quản lý đội ngũ thầu phụ để thực thi dự án. Điều này đúng với tầm nhìn và sứ mệnh của 1 INNO mới trong việc "Đồng hành và hỗ trợ các thế hệ kiến trúc sư và kỹ sư Việt Nam trong hành trình phát triển bản thân, nghề nghiệp và khởi nghiệp". Với cách quản lý này, nhân sự có thể đạt mức thu nhập hấp dẫn.</p>
+                
+                <!-- Ảnh minh họa Dự án 3 -->
+                <img src="https://i.ibb.co/HDgvzJW1/fasttrack.png" alt="Ảnh minh họa dự án 3" class="project-image">
+
+                <div class="result-block">
+                    <span class="label good">Kết quả đạt được:</span>
+                    <ul>
+                        <li>Tổ chức đăng ký, đề cử và sàng lọc danh sách để tìm ra >50 ứng viên tham gia chương trình.</li>
+                        <li>Xây dựng được khung bộ kỹ năng cần có cùng hệ thống IDP (Individual Development Plan), hộ chiếu hỗ trợ đào tạo.</li>
+                        <li>Bước đầu triển khai được 1 module và tạo không gian để học viên trao đổi, thảo luận về chuyên môn.</li>
+                    </ul>
+                </div>
+
+                <div class="improve-block">
+                    <span class="label bad">Kết quả chưa đạt được/Cần cải thiện:</span>
+                    <p>Dự án bắt đầu với nguồn lực giới hạn: Thời gian, số lượng chuyên gia, hệ thống hạ tầng nhân sự chưa đủ để đáp ứng. Bởi vậy vẫn ghi nhận 1 số điểm cần cải thiện như sau:</p>
+                    <ul>
+                        <li>Chất lượng khóa học ở thời gian đầu chưa tốt. Ở giai đoạn sau, Ban Đào tạo đã sắp xếp thời gian để tham gia vào khâu thiết kế chương trình và điều phối khóa học nên cũng có cải thiện. Tuy nhiên, do đối tượng là học viên xây tài liệu & đào tạo cuốn chiếu trong thời gian gấp rút nên vẫn còn những hạn chế nhất định.</li>
+                        <li>Hình thức học tập là online kết hợp offline chưa thật sự tối ưu, có nhiều bất lợi đối với đối tượng học online là chị Ngân AS9 và chi nhánh miền Nam. Ban Đào tạo đã tính đến phương án tách thành 2 hình thức, tuy nhiên cần nguồn lực rất lớn để làm việc này, nên sẽ cân nhắc và đề xuất lại sau khi kết thúc học phần 1.</li>
+                        <li>Đầu vào của các học viên chưa tương đương nhau. Để tiếp tục theo học, học viên có trình độ đầu vào chưa tốt cần 1 sự nỗ lực rất lớn và sự hỗ trợ của mentor.</li>
+                        <li>1 số mentor, quản lý miền Nam chưa nắm được các nội dung IDP của fast-track dù đã nhắc nhở và trao đổi nhiều lần. Sẽ follow sát sao hơn với chi nhánh miền Nam.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Dự án 4 -->
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">Dự án 4: Khung năng lực</div>
+                    <span class="percentage-badge">25%</span>
+                </div>
+                <p><strong>Mô tả:</strong> Xây dựng khung năng lực để xác định sự phù hợp với định hướng phát triển và khả năng sẵn sàng cho những thách thức chuyển đổi nhằm đạt được kỳ vọng của các mục tiêu chiến lược.</p>
+                
+                <!-- 1 Ảnh minh họa Dự án 4 -->
+                <img src="https://i.ibb.co/pBxTGX1b/bc3.png" alt="Khung năng lực" class="project-image">
+
+                <div class="result-block">
+                    <span class="label good">Kết quả đạt được:</span>
+                    <p>Đây là dự án có độ khó cao do để xây dựng được khung năng lực, hệ thống cấp bậc và nhân sự trong công ty cần có 1 nền tảng đủ vững chắc nhất định. Sau thời gian nghiên cứu và triển khai, dự án đã đạt được các kết quả sau:</p>
+                    <ul>
+                        <li>Xây dựng ver đầu tiên của hệ thống cấp bậc tại INNO, áp dụng framework từ Mercer và Korn Ferry.</li>
+                        <li>Chuẩn hóa khung chức năng - nhiệm vụ của bộ phận & danh mục chức danh khối sản xuất.</li>
+                        <li>Phối hợp với anh ĐứcNA BIM1 hoàn thành bản pilot chức năng - nhiệm vụ khối kiến trúc & khung năng lực Kiến trúc sư concept và Kiến trúc sư dự án.</li>
+                        <li>Hoàn thành action plan kế hoạch xây dựng khung năng lực với khối sản xuất.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3>2.3. ĐÁNH GIÁ TIÊU CHÍ (Thang điểm 5)</h3>
+            <div class="scores-container">
+                <div class="score-item">
+                    <div class="score-header">
+                        <span>Khả năng đáp ứng về chất lượng</span>
+                        <strong>4.5/5</strong>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="90%">90%</div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-header">
+                        <span>Khả năng đáp ứng về tiến độ</span>
+                        <strong>4/5</strong>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="80%">80%</div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-header">
+                        <span>Tín nhiệm của học viên</span>
+                        <strong>4/5</strong>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="80%">80%</div></div>
+                </div>
+                <div class="score-item">
+                    <div class="score-header">
+                        <span>Tín nhiệm đối với các phòng ban trong công ty</span>
+                        <strong>4.5/5</strong>
+                    </div>
+                    <div class="progress-bg"><div class="progress-fill" data-width="90%">90%</div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. CÔNG TÁC XÂY DỰNG HỆ THỐNG -->
+        <section id="he-thong-ai">
+            <h2 class="section-title">3. CÔNG TÁC XÂY DỰNG HỆ THỐNG, ĐÀO TẠO NỘI BỘ, ỨNG DỤNG AI</h2>
+            
+            <h3>3.1. XÂY DỰNG HỆ THỐNG</h3>
+            <h4>Hoạt động của phòng:</h4>
+            <ul>
+                <li>Quy trình đào tạo</li>
+                <li>Mẫu slide phục vụ cho mục đích đào tạo</li>
+                <li>Tất cả các dự án nếu đã thực hiện 1 lần đều được chuẩn hóa dưới dạng template để có thể tái sử dụng</li>
+            </ul>
+            <h4>Tham gia hệ thống chung:</h4>
+            <ul>
+                <li>Xây dựng hệ thống cấp bậc, khung năng lực</li>
+                <li>Tham gia xây dựng khảo sát Employee Satisfied Survey</li>
+                <li>Tham gia xây dựng form báo cáo cho các bộ phận 2025</li>
+            </ul>
+
+            <h3>3.2. ĐÀO TẠO NỘI BỘ</h3>
+            <h4>Đào tạo nội bộ nhóm:</h4>
+            <ul>
+                <li>Hình thức đào tạo chủ yếu là cầm tay chỉ việc - có phản hồi thường xuyên (OJT)</li>
+            </ul>
+            <h4>Đào tạo và phát triển cá nhân:</h4>
+            <p>Với vị thế là bộ phận phụ trách Đào tạo và Phát triển nguồn lực trong Công ty, Ban Đào tạo yêu cầu rất cao ở bản thân và cả nhân sự trong phòng ban cần ý thức được việc bản thân là 1 hình mẫu - role model cho tinh thần học tập suốt đời và liên tục. Trong 5 tháng từ khi làm việc tại Công ty, Ban Đào tạo đã tự trau dồi và đạt được các thành tựu sau:</p>
+            <ul style="margin-top: 0.5rem;">
+                <li>
+                    <strong>Chứng chỉ CPTD (Certificated Professional in Talent Development):</strong> Chứng chỉ uy tín và bậc cao nhất trong lĩnh vực Đào tạo và Phát triển nhân tài trên thế giới, được cấp bởi Hiệp hội Phát triển nhân tài Hoa Kỳ (ATD). Tại Việt Nam mới có 10 người đạt được chứng chỉ này, và em vinh dự là người trẻ nhất tại Việt Nam đạt được.
+                    <!-- Ảnh chứng chỉ CPTD -->
+                    <img src="https://i.ibb.co/v6Bx96Yj/CPTD.jpg" alt="Chứng chỉ CPTD" class="project-image">
+                </li>
+                <li>Chứng nhận đủ năng lực Thiết kế chương trình đào tạo (Thảo).</li>
+                <li>Chứng nhận hoàn thành các khóa học Thiết kế tổ chức (OD), thiết kế khung năng lực (Phương Anh).</li>
+            </ul>
+            <p style="margin-top: 0.5rem;">Trong năm 2026, Ban Đào tạo hiện đang tiếp tục học về Learning Science (Phương Anh) và Thiết kế hoạt động đào tạo (Thảo).</p>
+
+            <h3>3.3. CHUẨN HÓA DỮ LIỆU & AI</h3>
+            <div style="background: #e8f0fe; padding: 1rem; border-radius: 8px; border-left: 4px solid #4285f4;">
+                <p><strong>Công tác AI:</strong> Trong tháng 12/2025, Ban Đào tạo có tìm hiểu và đạt được chứng nhận <strong>Gemini Certified Educator</strong> - cấp bởi Google - kiểm tra khả năng hiểu và áp dụng công cụ Gemini AI trong công việc thuộc lĩnh vực và đào tạo.</p>
+                <!-- Ảnh chứng nhận Gemini -->
+                <img src="https://i.ibb.co/Cpdhj3cB/z7426723703389-73f1872190bbc05afcd61a180b754275.jpg" alt="Chứng nhận Gemini AI" class="project-image" style="margin-bottom: 0;">
+            </div>
+            <h4 style="margin-top: 1rem;">Ứng dụng AI:</h4>
+            <ul>
+                <li>Sử dụng AI trong việc tra cứu, tìm hiểu các thông tin về mặt chuyên môn.</li>
+                <li>Sử dụng Gemini AI trong nghiệp vụ đào tạo: <a href="#" style="color: var(--primary-color); text-decoration: underline; font-weight: 500;">Thiết kế template slide</a>, <a href=https://docs.google.com/presentation/d/1T-s3dDdzDo0eFYqPi-jtlL1UEv_rCjVwlNpJ1lhb3Cw/edit?slide=id.g3adc6eb5f5c_0_291#slide=id.g3adc6eb5f5c_0_291" style="color: var(--primary-color); text-decoration: underline; font-weight: 500;">web-app HTML</a>, flashcard,...</li>
+            </ul>
+        </section>
+
+        <!-- 4. TUÂN THỦ CÁC QUY ĐỊNH CỦA CÔNG TY -->
+        <section id="tuan-thu">
+            <h2 class="section-title">4. TUÂN THỦ CÁC QUY ĐỊNH CỦA CÔNG TY</h2>
+            <div class="compliance-grid">
+                <div class="compliance-box yes">
+                    <h3 style="color: var(--success); margin-top:0;">Đã tuân thủ:</h3>
+                    <ul>
+                        <li><strong>Quy định về thời gian làm việc:</strong> Đảm bảo đi làm đúng giờ.</li>
+                        <li><strong>Quy định về Bảo mật và An toàn:</strong>
+                            <ul>
+                                <li>Đảm bảo không tiết lộ thông tin kinh doanh, khách hàng, bí quyết công nghệ của công ty.</li>
+                                <li>Đảm bảo bảo quản tài sản được giao, sử dụng tiết kiệm điện, nước.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+                <div class="compliance-box no">
+                    <h3 style="color: #dc3545; margin-top:0;">Chưa tuân thủ tốt:</h3>
+                    <p>Không có</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. ĐỀ XUẤT & GÓP Ý -->
+        <section id="de-xuat">
+            <h2 class="section-title">5. ĐỀ XUẤT & GÓP Ý</h2>
+            <h3>5.1. CÁC ĐỀ XUẤT</h3>
+
+            <div class="proposal-item">
+                <div class="proposal-title">Đề xuất 1: Về nhân sự</div>
+                <p>Thêm 1 nhân sự vào ở thời điểm thích hợp (dự kiến quý 2 ~ quý 3).</p>
+            </div>
+
+            <div class="proposal-item">
+                <div class="proposal-title">Đề xuất 2: Về cơ sở vật chất</div>
+                <ul>
+                    <li><strong>Tầng hầm để xe:</strong> đề xuất bổ sung chỗ để xe cho nhân sự vì hiện tại tầng hầm khá chật.</li>
+                    <li><strong>Tủ thuốc:</strong> đề xuất bổ sung các loại thuốc như men tiêu hóa, panadol, siro ho,.. ở từng tầng dành cho nhân sự khi cần.</li>
+                </ul>
+            </div>
+
+            <div class="proposal-item">
+                <div class="proposal-title">Đề xuất 3: Về chế độ làm việc và đãi ngộ</div>
+                <ul>
+                    <li><strong>Bảo hiểm xã hội (BHXH):</strong> Đề xuất tăng mức đóng BHXH theo từng level để tăng tính cạnh tranh trên thị trường.</li>
+                    <li><strong>Cơ chế Remote (Làm việc từ xa):</strong> Cho phép làm việc tại nhà từ ~3 ngày/tháng đối với các trường hợp đặc biệt (sức khỏe, việc gia đình) để đảm bảo sức khỏe và hiệu suất bền vững.</li>
+                    <li><strong>Chế độ nghỉ:</strong> Hiện giờ chế độ nghỉ phép đang theo ca. Đề xuất sang chế độ trừ phép theo phút (tận dụng tính năng của 1Office) để tối ưu hóa ngày phép cho nhân viên.</li>
+                </ul>
+            </div>
+
+            <div class="proposal-item">
+                <div class="proposal-title">Đề xuất 4: Về đào tạo và phát triển bản thân</div>
+                <p><strong>Hỗ trợ chi phí đào tạo, thi chứng chỉ:</strong> đề xuất công ty hỗ trợ toàn phần hoặc 1 phần chi phí tham gia khóa học, thi chứng chỉ, đổi lấy sự cam kết về thời gian làm việc của nhân sự dành cho công ty</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Print Button -->
+    <button class="print-btn" onclick="window.print()">🖨️ In Báo Cáo</button>
+
+    <script>
+        // Animate Progress Bars on Scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const progressBars = document.querySelectorAll('.progress-fill');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const bar = entry.target;
+                        bar.style.width = bar.getAttribute('data-width');
+                        observer.unobserve(bar);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            progressBars.forEach(bar => observer.observe(bar));
+        });
+
+        // Sidebar Active State on Scroll
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 100) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(li => {
+                li.classList.remove('active');
+                if (li.getAttribute('href').includes(current)) {
+                    li.classList.add('active');
+                }
+            });
+        });
+
+        // Mobile Sidebar Toggle
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
